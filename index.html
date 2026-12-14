@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan & Go</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+}
+
+.header{
+
+    background:#0057D8;
+
+    color:white;
+
+    padding:20px;
+
+    padding-top:35px;
+}
+
+.header h1{
+
+    font-size:30px;
+}
+
+.header p{
+
+    margin-top:8px;
+}
+
+.active-card{
+
+    margin-top:15px;
+
+    background:#032A87;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    text-align:center;
+}
+
+.active-card span{
+
+    font-size:28px;
+
+    font-weight:bold;
+}
+
+.section{
+
+    background:white;
+
+    margin-top:10px;
+
+    padding:15px;
+}
+
+.section-title{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+}
+
+.shopper{
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    margin-bottom:10px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.shopper.active{
+
+    border-left:8px solid #FFC220;
+
+    background:#eef5ff;
+}
+
+.shopper-id{
+
+    font-weight:bold;
+
+    margin-bottom:5px;
+}
+
+.detail-card{
+
+    background:white;
+
+    margin-top:10px;
+
+    padding:20px;
+}
+
+.detail-card h2{
+
+    color:#0057D8;
+}
+
+.last-item{
+
+    margin-top:15px;
+
+    background:#FFF8E1;
+
+    border-left:8px solid #FFC220;
+
+    padding:15px;
+
+    border-radius:10px;
+}
+
+.item-card{
+
+    background:white;
+
+    margin-top:12px;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+}
+
+.scan-number{
+
+    color:#0057D8;
+
+    font-weight:bold;
+}
+
+.upc{
+
+    margin-top:5px;
+
+    color:#666;
+}
+
+.content{
+
+    padding-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>Scan & Go</h1>
+
+    <p>Store #26 • Leavenworth, KS</p>
+
+    <div class="active-card">
+
+        Active Sessions
+
+        <br><br>
+
+        <span>5</span>
+
+    </div>
+
+</div>
+
+<div class="content">
+
+<div class="section">
+
+    <div class="section-title">
+
+        Active Shoppers
+
+    </div>
+
+    <div class="shopper active"
+         onclick="loadShopper(0,this)">
+
+        <div class="shopper-id">
+            John Carter
+        </div>
+
+        Last Scan:
+        AirPods Pro
+
+    </div>
+
+    <div class="shopper"
+         onclick="loadShopper(1,this)">
+
+        <div class="shopper-id">
+            Emily Davis
+        </div>
+
+        Last Scan:
+        Nintendo Controller
+
+    </div>
+
+    <div class="shopper"
+         onclick="loadShopper(2,this)">
+
+        <div class="shopper-id">
+            Michael Thompson
+        </div>
+
+        Last Scan:
+        Great Value Milk
+
+    </div>
+
+    <div class="shopper"
+         onclick="loadShopper(3,this)">
+
+        <div class="shopper-id">
+            Sarah Johnson
+        </div>
+
+        Last Scan:
+        Samsung TV
+
+    </div>
+
+    <div class="shopper"
+         onclick="loadShopper(4,this)">
+
+        <div class="shopper-id">
+            David Walker
+        </div>
+
+        Last Scan:
+        LEGO Star Wars Set
+
+    </div>
+
+</div>
+
+<div id="details"></div>
+
+</div>
+
+<script>
+
+const shoppers = [
+
+{
+
+name:"John Carter",
+
+lastItem:"AirPods Pro",
+
+items:[
+
+{
+name:"Tide Pods",
+upc:"030772121005"
+},
+
+{
+name:"Monster Energy",
+upc:"070847811984"
+},
+
+{
+name:"AirPods Pro",
+upc:"194252721730"
+}
+
+]
+
+},
+
+{
+
+name:"Emily Davis",
+
+lastItem:"Nintendo Controller",
+
+items:[
+
+{
+name:"Pokemon Cards",
+upc:"820650850243"
+},
+
+{
+name:"Nintendo Controller",
+upc:"045496882556"
+}
+
+]
+
+},
+
+{
+
+name:"Michael Thompson",
+
+lastItem:"Great Value Milk",
+
+items:[
+
+{
+name:"Bread",
+upc:"123456789111"
+},
+
+{
+name:"Great Value Milk",
+upc:"078742123123"
+}
+
+]
+
+},
+
+{
+
+name:"Sarah Johnson",
+
+lastItem:"Samsung TV",
+
+items:[
+
+{
+name:"HDMI Cable",
+upc:"887276671213"
+},
+
+{
+name:"Samsung TV",
+upc:"887276671212"
+}
+
+]
+
+},
+
+{
+
+name:"David Walker",
+
+lastItem:"LEGO Star Wars Set",
+
+items:[
+
+{
+name:"LEGO Star Wars Set",
+upc:"673419377331"
+}
+
+]
+
+}
+
+];
+
+function loadShopper(index,element){
+
+document
+.querySelectorAll(".shopper")
+.forEach(x=>x.classList.remove("active"));
+
+element.classList.add("active");
+
+const shopper = shoppers[index];
+
+let html = `
+
+<div class="detail-card">
+
+<h2>${shopper.name}</h2>
+
+<p>
+
+Items Scanned:
+${shopper.items.length}
+
+</p>
+
+<div class="last-item">
+
+<strong>Last Item Scanned</strong>
+
+<br><br>
+
+${shopper.lastItem}
+
+</div>
+
+</div>
+
+`;
+
+const reversedItems =
+[...shopper.items]
+.reverse();
+
+reversedItems.forEach((item,position)=>{
+
+html += `
+
+<div class="item-card">
+
+<div class="scan-number">
+
+Scan #${shopper.items.length-position}
+
+</div>
+
+<br>
+
+<strong>
+
+${item.name}
+
+</strong>
+
+<div class="upc">
+
+UPC:
+${item.upc}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document
+.getElementById("details")
+.innerHTML = html;
+
+}
+
+loadShopper(
+0,
+document.querySelector(".shopper")
+);
+
+</script>
+
+</body>
+
+</html>
